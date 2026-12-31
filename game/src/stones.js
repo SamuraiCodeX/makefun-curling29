@@ -4,17 +4,21 @@
 import { HOUSE, SHEET, STONE_R, dist } from './config.js';
 
 let nextStoneId = 1;
+const teamCounts = [0, 0];
 
 export function makeStone(team, x, y) {
+  teamCounts[team]++;
   return {
     id: nextStoneId++, team, x, y,
+    // Stone number within the team's set of eight, painted on the handle.
+    num: ((teamCounts[team] - 1) % 8) + 1,
     vx: 0, vy: 0, spin: 0, angle: Math.random() * Math.PI * 2,
     moving: false, removed: false, touched: false, delivered: false,
     sweepGlow: 0,
   };
 }
 
-export function resetStoneIds() { nextStoneId = 1; }
+export function resetStoneIds() { nextStoneId = 1; teamCounts[0] = 0; teamCounts[1] = 0; }
 
 export function speedOf(stone) { return Math.hypot(stone.vx, stone.vy); }
 
